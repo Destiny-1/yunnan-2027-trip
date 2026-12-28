@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 春节 · 云南四站独行路书（丽江 · 大理 · 腾冲 · 芒市）</title>
+  <title>2027 春节 · 云南五站独行终极路书（丽江 · 大理 · 建水 · 弥勒/抚仙湖 · 芒市）</title>
   <style>
     :root {
       --bg: #faf8f4;
@@ -19,6 +19,8 @@
       --warm-soft: #fdf4ea;
       --mango: #2e7d52;
       --mango-soft: #eaf6ef;
+      --snow: #3b5bdb;
+      --snow-soft: #edf2ff;
       --shadow: 0 6px 24px rgba(31, 41, 51, 0.06);
       --radius: 16px;
     }
@@ -33,28 +35,23 @@
       padding-bottom: 64px;
     }
 
-    /* 顶部 Hero */
     .hero {
-      background: linear-gradient(135deg, #0d4f5c 0%, #156d7c 52%, #b85d38 100%);
+      background: linear-gradient(135deg, #1b4965 0%, #0f6b7c 48%, #b8332a 100%);
       color: #fff;
-      padding: 44px 20px 36px;
-      position: relative;
-      overflow: hidden;
+      padding: 42px 20px 34px;
     }
-    .hero-inner { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
     .hero-badge {
       display: inline-block;
       background: rgba(255,255,255,0.16);
-      backdrop-filter: blur(6px);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 13px;
-      letter-spacing: 0.5px;
       margin-bottom: 12px;
     }
-    .hero h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
-    .hero p { font-size: 15px; opacity: 0.92; max-width: 720px; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .hero h1 { font-size: clamp(23px, 4vw, 35px); font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { font-size: 15px; opacity: 0.93; max-width: 760px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .hero-tag {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.22);
@@ -63,12 +60,11 @@
       font-size: 13px;
     }
 
-    /* 吸顶导航 */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 248, 244, 0.92);
+      background: rgba(250, 248, 244, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -90,27 +86,22 @@
       padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: all .2s;
     }
     .nav a:hover { background: var(--lake-soft); color: var(--lake); }
 
-    /* 主容器 */
     .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
     section { margin-top: 32px; scroll-margin-top: 64px; }
     .sec-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .sec-title span.dot {
-      width: 8px; height: 22px; border-radius: 4px; background: var(--lake); display: inline-block;
-    }
+    .sec-title span.dot { width: 8px; height: 22px; border-radius: 4px; background: var(--lake); display: inline-block; }
     .sec-title.cny span.dot { background: var(--cny); }
 
-    /* 卡片与网格 */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -121,12 +112,14 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
 
-    /* 三阶段总览 */
     .phase-card { border-top: 4px solid var(--lake); }
-    .phase-card.tengchong { border-top-color: var(--cny); }
+    .phase-card.snow { border-top-color: var(--snow); }
+    .phase-card.cny { border-top-color: var(--cny); }
+    .phase-card.fuxian { border-top-color: #0284c7; }
     .phase-card.mangshi { border-top-color: var(--mango); }
-    .phase-date { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-    .phase-name { font-size: 18px; font-weight: 700; margin: 4px 0 8px; }
+    .phase-date { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .phase-name { font-size: 17px; font-weight: 700; margin: 4px 0 8px; }
+
     .pill {
       display: inline-block;
       font-size: 12px;
@@ -136,20 +129,19 @@
       margin-right: 6px;
       margin-bottom: 4px;
     }
+    .pill.snow { background: var(--snow-soft); color: var(--snow); }
     .pill.lake { background: var(--lake-soft); color: var(--lake); }
     .pill.cny { background: var(--cny-soft); color: var(--cny); }
     .pill.warm { background: var(--warm-soft); color: var(--warm); }
     .pill.mango { background: var(--mango-soft); color: var(--mango); }
 
-    /* 表格 */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    th { background: #f5f2eb; font-weight: 600; color: var(--text); white-space: nowrap; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f5f2eb; font-weight: 600; white-space: nowrap; }
     tr.highlight { background: #f0f9fa; }
     .price { font-weight: 700; color: var(--cny); white-space: nowrap; }
 
-    /* 筛选按钮 */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       border: 1px solid var(--border);
@@ -160,34 +152,28 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .2s;
     }
     .tab-btn.active { background: var(--lake); color: #fff; border-color: var(--lake); }
 
-    /* 逐日时间轴 */
     .day-list { display: flex; flex-direction: column; gap: 12px; }
     .day-card {
       background: #fff;
       border: 1px solid var(--border);
       border-left: 4px solid var(--lake);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.03);
     }
-    .day-card.cny-day {
-      border-left-color: var(--cny);
-      background: linear-gradient(90deg, #fff8f7 0%, #ffffff 40%);
-    }
+    .day-card.snow-day { border-left-color: var(--snow); }
+    .day-card.cny-day { border-left-color: var(--cny); background: linear-gradient(90deg, #fff8f7 0%, #ffffff 42%); }
+    .day-card.fuxian-day { border-left-color: #0284c7; }
     .day-card.mangshi-day { border-left-color: var(--mango); }
     .day-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .day-title { font-size: 16px; font-weight: 700; }
+    .day-title { font-size: 15.5px; font-weight: 700; }
     .day-lunar { font-size: 12px; color: var(--muted); }
     .day-body { font-size: 14px; color: #334e68; }
     .day-stay { margin-top: 8px; font-size: 13px; color: var(--lake); font-weight: 600; }
-    .day-card.cny-day .day-stay { color: var(--cny); }
-    .day-card.mangshi-day .day-stay { color: var(--mango); }
 
-    /* 除夕热闹过年专题框 */
     .cny-box {
       background: linear-gradient(135deg, #fff5f3 0%, #fffaf2 100%);
       border: 1.5px solid #ecc6bf;
@@ -218,17 +204,13 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .copy-btn:hover { opacity: 0.9; }
 
-    /* 民宿 & 美食列表 */
     .stay-item { border-bottom: 1px dashed var(--border); padding: 10px 0; }
     .stay-item:last-child { border-bottom: none; padding-bottom: 0; }
     .stay-name { font-weight: 700; font-size: 15px; }
     .stay-desc { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 
-    /* 预算切换 */
     .budget-total {
       display: flex;
       justify-content: space-between;
@@ -240,9 +222,8 @@
       border-radius: 12px;
       margin-bottom: 14px;
     }
-    .budget-num { font-size: 26px; font-weight: 800; color: var(--lake); }
+    .budget-num { font-size: 25px; font-weight: 800; color: var(--lake); }
 
-    /* Checklist */
     .check-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
     .check-list li {
       display: flex; align-items: flex-start; gap: 10px;
@@ -254,7 +235,7 @@
 
     .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
     @media (max-width: 600px) {
-      .hero { padding: 32px 16px 26px; }
+      .hero { padding: 30px 16px 24px; }
       .card { padding: 16px; }
     }
   </style>
@@ -263,23 +244,23 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">2027 春节错峰独行 · 15 天 14 晚</div>
-      <h1>云南四站独行路书：丽江雪山 × 大理洱海 × 腾冲 × 芒市</h1>
-      <p>雪山、湖景、热闹除夕、天然私汤、热带干饭一次集齐且零回头路！直飞丽江居然比直飞大理还便宜，先看玉龙雪山，再趁年前住爽洱海一线湖景房，除夕躲进和顺和老板热闹跨年，最后 25℃ 芒市穿短袖直飞回武汉。</p>
+      <div class="hero-badge">2027 春节错峰独行终极版 · 15 天 14 晚</div>
+      <h1>云南五站路书：丽江雪山 × 大理洱海 × 建水除夕 × 弥勒温泉/抚仙湖 × 芒市</h1>
+      <p>雪山、双顶级湖景房（洱海 + 抚仙湖玻璃海）、建水千年活古城热闹除夕、顺路弥勒半山露天温泉、25℃ 芒市暖冬干饭一次集齐！腊月廿八全高铁零堵车，后四站每站连住 3 晚绝不赶路。</p>
       <div class="hero-tags">
         <div class="hero-tag">📅 1/30（腊月廿三）→ 2/13（初八）</div>
         <div class="hero-tag">🛫 武汉出发 · 丽江进 / 芒市出 · 1人独行</div>
-        <div class="hero-tag">🏔️ 玉龙雪山 + 🌊 推窗见湖 + 🏮 热闹除夕 + ♨️ 私汤</div>
+        <div class="hero-tag">🏔️ 雪山 + 🌊 双湖景 + 🏮 建水除夕 + ♨️ 弥勒泡汤 + 🌴 芒市干饭</div>
       </div>
     </div>
   </header>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="#overview">三段总览</a>
-      <a href="#flights">实查机票</a>
+      <a href="#overview">五站总览与气候</a>
+      <a href="#flights">机票与高铁衔接</a>
       <a href="#itinerary">15天行程</a>
-      <a href="#stays">民宿与过年攻略</a>
+      <a href="#stays">住宿与携程实查价</a>
       <a href="#food">一人食清单</a>
       <a href="#budget">预算与清单</a>
     </div>
@@ -287,130 +268,104 @@
 
   <main class="container">
 
-    <!-- 一、四段总览 -->
+    <!-- 一、五站总览与气候 -->
     <section id="overview">
-      <h2 class="sec-title"><span class="dot"></span>四站不走回头路（完美错峰逻辑）</h2>
-      <div class="grid-2">
-        <div class="card phase-card" style="border-top-color:#3b5bdb;">
+      <h2 class="sec-title"><span class="dot"></span>五站零重复 · 全程无淡季景点</h2>
+      <div class="grid-3">
+        <div class="card phase-card snow">
           <div class="phase-date">1/30 – 2/1 · 2 晚（腊月廿三至廿五）</div>
-          <div class="phase-name">第一段：丽江 · 白沙古镇 & 玉龙雪山</div>
-          <div>
-            <span class="pill lake">推窗日照金山</span>
-            <span class="pill warm">直飞比大理便宜</span>
-          </div>
-          <p class="stay-desc" style="margin-top:8px;">
-            武汉直飞丽江落地白沙，冬天晴天率最高！打卡 4506m 玉龙雪山冰川 + 蓝月谷，在白沙二楼咖啡馆抬头看雪山发呆。早晚 0℃ 左右，白天晒太阳很舒服。
-          </p>
+          <div class="phase-name">① 丽江 · 白沙古镇</div>
+          <div><span class="pill snow">推窗日照金山</span><span class="pill warm">玉龙雪山</span></div>
+          <p class="stay-desc" style="margin-top:6px;">旱季晴天率最高！白沙观光火车进山逛冰川/蓝月谷（云杉坪兜底），二楼咖啡馆抬头看雪山。</p>
         </div>
 
         <div class="card phase-card">
           <div class="phase-date">2/1 – 2/4 · 3 晚（腊月廿五至廿八）</div>
-          <div class="phase-name">第二段：大理 · 洱海海东</div>
-          <div>
-            <span class="pill lake">一线亲水/日落房</span>
-            <span class="pill warm">年前省一半</span>
-          </div>
-          <p class="stay-desc" style="margin-top:8px;">
-            丽江动车 2 小时直达大理！趁春节假期还没开始，连住 3 晚双廊一线亲水房或文笔村半山日落房，彻底躺平看湖，避开初一翻倍房价。
-          </p>
+          <div class="phase-name">② 大理 · 洱海海东</div>
+          <div><span class="pill lake">湖景房 #1</span><span class="pill warm">年前省一半</span></div>
+          <p class="stay-desc" style="margin-top:6px;">丽江动车 2h 直达。趁春节前住爽双廊亲水（¥400）或 5 钻文笔村海景（¥699），避开初一顶价。</p>
         </div>
 
-        <div class="card phase-card tengchong">
-          <div class="phase-date">2/4 – 2/10 · 6 晚（腊月廿八至初五）</div>
-          <div class="phase-name">第三段：腾冲 · 和顺 & 玛御谷</div>
-          <div>
-            <span class="pill cny">除夕热闹过年</span>
-            <span class="pill warm">天然私汤</span>
-          </div>
-          <p class="stay-desc" style="margin-top:8px;">
-            腊月廿八提前安顿好，除夕不赶路！在和顺选有老板组织围炉/年夜饭的客栈热闹跨年；初二转场玛御谷泡真温泉私汤，避开人潮。白天约 18–20℃。
-          </p>
+        <div class="card phase-card cny">
+          <div class="phase-date">2/4 – 2/7 · 3 晚（腊月廿八至初二）</div>
+          <div class="phase-name">③ 建水古城 · 热闹过除夕</div>
+          <div><span class="pill cny">千年活古城</span><span class="pill warm">全高铁直达</span></div>
+          <p class="stay-desc" style="margin-top:6px;">腊月廿八全高铁直达零堵车！15–20℃ 暖阳过年，住古城区高分庭院围炉烤豆腐、坐百年米轨小火车、吃汽锅鸡。</p>
+        </div>
+
+        <div class="card phase-card fuxian">
+          <div class="phase-date">2/7 – 2/10 · 3 晚（初二至初五）</div>
+          <div class="phase-name">④ 顺路弥勒泡汤 → 抚仙湖</div>
+          <div><span class="pill lake">湖景房 #2 玻璃海</span><span class="pill warm">半山温泉</span></div>
+          <p class="stay-desc" style="margin-top:6px;">2/7 建水动车 1h 顺路去弥勒泡半天湖泉半山露天温泉（不多搬酒店！），傍晚入住抚仙湖 65㎡ 正湖景大阳台躺平 3 晚。</p>
         </div>
 
         <div class="card phase-card mangshi">
           <div class="phase-date">2/10 – 2/13 · 3 晚（初五至初八）</div>
-          <div class="phase-name">第四段：芒市 · 暖冬干饭</div>
-          <div>
-            <span class="pill mango">25℃穿短袖</span>
-            <span class="pill lake">晚班直飞武汉</span>
-          </div>
-          <p class="stay-desc" style="margin-top:8px;">
-            腾冲拼车 1.5 小时直达。东南亚风情+满城一人份小吃，物价极友好。初八白天最后吃两顿，19:30 直飞武汉零折腾。
-          </p>
+          <div class="phase-name">⑤ 芒市 · 25℃ 暖冬干饭</div>
+          <div><span class="pill mango">短袖干饭</span><span class="pill lake">晚班直飞武汉</span></div>
+          <p class="stay-desc" style="margin-top:6px;">昆明飞 1h 直达芒市！租小电驴逛大金塔、吃一人份手抓饭与泡鲁达，2/13 晚 19:30 直飞回武汉。</p>
         </div>
       </div>
 
       <div class="card" style="margin-top:14px;">
-        <h3 style="font-size:15.5px;margin-bottom:8px;">🌤️ 1月底–2月中旬四站历史气候 & 洋葱穿衣（全年最稳旱季，晴天极多）</h3>
+        <h3 style="font-size:15.5px;margin-bottom:8px;">🌤️ 1月底–2月中旬五站历史气候 & 洋葱穿衣（全年最稳旱季，晴天极多）</h3>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>行程段</th><th>早晚 / 白天气温</th><th>体感与穿衣重点</th></tr>
-            </thead>
+            <thead><tr><th>行程段</th><th>早晚 / 白天气温</th><th>体感与穿衣重点</th></tr></thead>
             <tbody>
               <tr><td><strong>丽江 · 白沙</strong> (1/30–2/1)</td><td>-1℃~4℃ / 15℃~20℃ <span style="color:#616e7c;">(雪山顶 -5℃~5℃)</span></td><td>晴空率最高，早晚冻手；打底+卫衣+羽绒/冲锋衣，上雪山戴防风帽+墨镜。</td></tr>
-              <tr><td><strong>大理 · 洱海</strong> (2/1–2/4)</td><td>3℃~6℃ / 16℃~20℃</td><td>白天晒但<strong>海边下午风大</strong>；重点防风外套+SPF50+防晒+润唇膏。</td></tr>
-              <tr><td><strong>腾冲</strong> (2/4–2/10)</td><td>3℃~5℃ / 17℃~20℃</td><td>早晚搓手、中午冒汗，泡温泉最爽；早晚厚外套、白天长袖，<strong>必带泳衣</strong>。</td></tr>
-              <tr><td><strong>芒市</strong> (2/10–2/13)</td><td>10℃~14℃ / 24℃~29℃</td><td>午后直接入夏，夜间也较温和；白天<strong>短袖/薄衬衫</strong>，早晚搭一件薄外套即可，不用厚外套。</td></tr>
+              <tr><td><strong>大理 · 洱海</strong> (2/1–2/4)</td><td>3℃~6℃ / 16℃~20℃</td><td>白天晒但<strong>海边下午风大</strong>；防风外套+SPF50+防晒+润唇膏。</td></tr>
+              <tr><td><strong>建水 & 弥勒</strong> (2/4–2/7)</td><td>6℃~9℃ / 17℃~21℃</td><td>暖阳温柔，白天卫衣/薄外套即可；<strong>必带泳衣</strong>（2/7 弥勒泡露天温泉）。</td></tr>
+              <tr><td><strong>抚仙湖</strong> (2/7–2/10)</td><td>6℃~10℃ / 18℃~21℃</td><td>湖边晴朗暖和，早晚风略凉加薄外套，墨镜防晒必备。</td></tr>
+              <tr><td><strong>芒市</strong> (2/10–2/13)</td><td>10℃~14℃ / 24℃~29℃</td><td>午后直接入夏；白天<strong>短袖/薄衬衫</strong>，早晚搭一件薄外套即可，不用厚外套。</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 二、实查机票与城际交通 -->
+    <!-- 二、机票与高铁衔接 -->
     <section id="flights">
-      <h2 class="sec-title"><span class="dot"></span>武汉往返机票（2026-12-25 快照）& 城际衔接</h2>
+      <h2 class="sec-title"><span class="dot"></span>机票（2026-12-25/28 快照）& 省内高铁衔接</h2>
       <div class="card">
-        <p class="stay-desc" style="margin-bottom:10px;">⚠️ 以下航班时刻与含税价均为 <strong>2026-12-25 实时查价快照</strong>，春运期间航司可能临时加班或调价，下单请以购票平台实时价为准。</p>
+        <p class="stay-desc" style="margin-bottom:10px;">⚠️ 以下航班时刻与含税价均为 <strong>2026 年 12 月底实时查价快照</strong>（1成人经济舱含税），春节期间航司可能加班或调价，下单前请以实时平台价为准。</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>航段与日期</th>
-                <th>推荐方案</th>
-                <th>航班时刻 / 时长</th>
-                <th>实查含税价</th>
-                <th>决策建议</th>
-              </tr>
+              <tr><th>航段与日期</th><th>推荐直飞航班</th><th>时刻 / 时长</th><th>快照含税价</th><th>备注与备选</th></tr>
             </thead>
             <tbody>
               <tr class="highlight">
-                <td><strong>去程首选 1/30（周六）</strong><br>武汉 → 丽江</td>
-                <td><strong>祥鹏 <code>8L 9824</code> / 首航 <code>JD 5862</code></strong>（直飞）<br><span style="font-size:12px;color:#616e7c;">红眼最低：祥鹏 8L9826（22:50起飞）</span></td>
-                <td>15:00–17:45 / 15:15–18:00（2h45m）<br><span style="font-size:12px;color:#616e7c;">红眼：22:50–01:35+1</span></td>
+                <td><strong>去程 1/30（周六）</strong><br>武汉 → 丽江</td>
+                <td>祥鹏 <code>8L 9824</code> / 首航 <code>JD 5862</code><br><span style="font-size:12px;color:#616e7c;">红眼最低：祥鹏 8L9826 (22:50起飞)</span></td>
+                <td>15:00–17:45 / 15:15–18:00 (2h45m)</td>
                 <td class="price">¥1,410<br><span style="font-size:12px;color:#616e7c;">(红眼 ¥1,157)</span></td>
-                <td><strong>意外更划算！</strong>比直飞大理便宜 ¥220–310，白班落地正好去白沙住下。注意核对低价票托运行李额。</td>
+                <td>比直飞大理便宜 ¥220+，比绕长沙中转更省心。注意核对托运行李额。</td>
               </tr>
-              <tr>
-                <td><strong>去程对比 1/30</strong><br>武汉 → 大理（直飞）</td>
-                <td>东航 <code>MU 7618</code> / 祥鹏 / 首航</td>
-                <td>14:55 – 17:45（2h50m）</td>
-                <td class="price">¥1,632–1,724</td>
-                <td>如果不去丽江时选；加了丽江后飞丽江更省钱顺路。</td>
+              <tr class="highlight">
+                <td><strong>省内 2/10（初五）</strong><br>昆明 → 芒市</td>
+                <td><strong>东航 <code>MU 5971</code></strong><br><span style="font-size:12px;color:#616e7c;">备选：祥鹏 8L9919 (15:10, ¥629)</span></td>
+                <td><strong>14:55 – 15:55</strong> (1h 00m)</td>
+                <td class="price">¥662<br><span style="font-size:12px;color:#616e7c;">(早班东航 ¥482)</span></td>
+                <td>一天 14+ 班直飞！上午抚仙湖睡醒退房打车 1h 到长水机场，下午 4 点落地芒市。</td>
               </tr>
               <tr class="highlight">
                 <td><strong>返程 2/13（初八）</strong><br>芒市 → 武汉</td>
-                <td><strong>瑞丽航空 <code>DR 5095</code>（直飞）</strong></td>
-                <td><strong>19:30 – 21:50</strong>（2h20m）</td>
+                <td><strong>瑞丽航空 <code>DR 5095</code></strong></td>
+                <td><strong>19:30 – 21:50</strong> (2h 20m)</td>
                 <td class="price">¥1,952</td>
-                <td><strong>优先关注！</strong>截至 12/25 快照仅此一班直飞（春节可能加班），比昆明直飞只贵 ¥110。若涨超 ¥2,400 可改「芒市飞昆明+转武汉」。</td>
-              </tr>
-              <tr>
-                <td><strong>返程对比 2/13</strong><br>昆明 → 武汉</td>
-                <td>东航/南航/奥凯多班直飞</td>
-                <td>白天多班（约 2h）</td>
-                <td class="price">¥1,838–1,848</td>
-                <td>不划算：从芒市折腾回昆明的时间和路费远超 ¥110 差价。</td>
+                <td>截至 12/25 快照唯一在售直飞（春节可能加班）。若涨超 ¥2,400 可改芒市飞昆明+转武汉。</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="note">
-          🚆 <strong>省内城际衔接（含春运缓冲建议）</strong>：
+          🚆 <strong>省内全高铁/短途无缝衔接（零长途山路）</strong>：
           ① <strong>2/1 丽江 → 大理</strong>：12306 动车（2h，约 ¥80）。
-          ② <strong>2/4（腊月廿八）大理 → 腾冲</strong>：节前返乡高峰，<strong>建议选 10:30 后抵达保山站的动车</strong>（1.5h，约 ¥75），避开 8–10 点保山客运站车流峰值；出站用微信小程序<strong>「保交行」</strong>提前 1 天看余位，给保山→腾冲商务车拼车留足 <strong>1.5h 缓冲</strong>（车程约 2h，¥60–80）。
-          ③ <strong>2/10 腾冲 → 芒市</strong>：「保交行」小程序或客栈拼商务车直达（1.5h，约 ¥60–80；注：芒市暂未通动车）。
+          ② <strong>2/4（腊月廿八）大理 → 建水</strong>：大理→昆明南动车（2h，约 ¥145）+ 昆明南→建水动车（1.5h，约 ¥70），站内换乘准点零堵车！
+          ③ <strong>2/7（初二）建水 → 弥勒 → 抚仙湖</strong>：建水→弥勒动车（1h，约 ¥40），泡完温泉后拼车/打车 1.2h 直奔抚仙湖（或动车 35m 到昆明南再打车 50m）。
+          ④ <strong>2/10（初五）抚仙湖 → 昆明长水机场</strong>：打车/预约顺风车约 1h（¥150–180）。
         </p>
       </div>
     </section>
@@ -422,313 +377,236 @@
         <button class="tab-btn active" data-filter="all">全部 15 天</button>
         <button class="tab-btn" data-filter="lijiang">丽江 · 雪山 (D1–D3)</button>
         <button class="tab-btn" data-filter="dali">大理 · 洱海 (D3–D6)</button>
-        <button class="tab-btn" data-filter="tengchong">腾冲 · 过年&温泉 (D6–D12)</button>
-        <button class="tab-btn" data-filter="mangshi">芒市 · 暖冬干饭 (D12–D15)</button>
+        <button class="tab-btn" data-filter="jianshui">建水 · 除夕 (D6–D9)</button>
+        <button class="tab-btn" data-filter="fuxian">弥勒 & 抚仙湖 (D9–D12)</button>
+        <button class="tab-btn" data-filter="mangshi">芒市 · 干饭 (D12–D15)</button>
       </div>
 
       <div class="day-list" id="dayList">
-        <div class="day-card" data-city="lijiang" style="border-left-color:#3b5bdb;">
+        <div class="day-card snow-day" data-city="lijiang">
           <div class="day-head"><span class="day-title">Day 1 · 1月30日（周六）武汉 → 丽江白沙古镇</span><span class="day-lunar">腊月廿三 · 小年</span></div>
-          <div class="day-body">下午搭乘直飞航班（17:45 落地丽江三义机场），打车约 50 分钟直奔白沙古镇入住看雪山民宿。适应海拔别剧烈运动，晚上在古镇吃鸡豆凉粉、纳西烤肉或单人菌菇小火锅；顺便在药店买 2 瓶氧气（¥10–15/瓶）备好次日上雪山。</div>
-          <div class="day-stay" style="color:#3b5bdb;">🏨 住：丽江 · 白沙古镇（推窗看玉龙雪山房）</div>
+          <div class="day-body">下午直飞丽江（17:45 落地），打车约 50 分钟到白沙古镇入住看雪山民宿。适应海拔不剧烈运动，晚上吃鸡豆凉粉/纳西烤肉，药店提前买 2 瓶氧气（¥10–15/瓶）备好次日上山。</div>
+          <div class="day-stay" style="color:var(--snow);">🏨 住：丽江 · 白沙古镇（正雪景房）</div>
         </div>
 
-        <div class="day-card" data-city="lijiang" style="border-left-color:#3b5bdb;">
+        <div class="day-card snow-day" data-city="lijiang">
           <div class="day-head"><span class="day-title">Day 2 · 1月31日（周日）🏔️ 日照金山 + 玉龙雪山 & 蓝月谷</span><span class="day-lunar">腊月廿四</span></div>
-          <div class="day-body">清晨在房间/露台看<strong>玉龙雪山日照金山</strong>！07:30 从<strong>白沙新游客中心乘玉龙雪山观光火车进山</strong>（住白沙最顺路舒服，比去市区坐 101 路省事）：上午乘<strong>冰川公园大索道</strong>登顶 4506m–4680m（分时段检票绝不能迟到），中午逛果冻蓝<strong>蓝月谷</strong>。<strong>⚠️ 默认 Plan B 兜底：</strong>若大索道没抢到或遇冬春大风停运，无缝切<strong>「云杉坪小索道（3240m）+ 蓝月谷」</strong>，绝不崩心态！14:30 前出山避堵，回白沙「7 Sea 咖啡 / 云中白沙书局」看雪山发呆。</div>
-          <div class="day-stay" style="color:#3b5bdb;">🏨 住：丽江 · 白沙古镇（连住第 2 晚）</div>
+          <div class="day-body">清晨推窗看<strong>玉龙雪山日照金山</strong>！07:30 从<strong>白沙新游客中心乘观光火车进山</strong>：上午大索道登顶 4506m–4680m（分时段检票勿迟到）+ 中午逛果冻蓝<strong>蓝月谷</strong>。<strong>⚠️ 默认 Plan B：</strong>大索道没抢到或遇大风停运，无缝切「云杉坪小索道(3240m)+蓝月谷」。14:30 前出山，回白沙「7 Sea 咖啡 / 云中白沙书局」看雪山发呆。</div>
+          <div class="day-stay" style="color:var(--snow);">🏨 住：丽江 · 白沙古镇（第 2 晚）</div>
         </div>
 
         <div class="day-card" data-city="lijiang dali">
-          <div class="day-head"><span class="day-title">Day 3 · 2月1日（周一）丽江 → 大理海东 · 住进一线湖景房</span><span class="day-lunar">腊月廿五</span></div>
-          <div class="day-body">睡到自然醒，逛逛白沙牌坊和四方街喝杯手冲咖啡；中午坐动车<strong>丽江站 → 大理站（2h）</strong>，出站打车直奔海东（双廊古镇或文笔村）。傍晚正式开启洱海纯躺平模式：在阳台看苍山云雾和洱海日落。</div>
-          <div class="day-stay">🏨 住：大理海东（双廊一线亲水 / 文笔村半山日落房）</div>
+          <div class="day-head"><span class="day-title">Day 3 · 2月1日（周一）丽江 → 大理海东 · 住进湖景房 #1</span><span class="day-lunar">腊月廿五</span></div>
+          <div class="day-body">睡醒逛白沙牌坊喝杯手冲，中午坐动车<strong>丽江→大理（2h）</strong>，打车直奔双廊或文笔村。下午正式开启洱海躺平模式：阳台晒太阳、看苍山云雾和洱海日落。</div>
+          <div class="day-stay">🏨 住：大理海东（双廊碧水一方亲水 / 5钻大理·隐里海景）</div>
         </div>
 
         <div class="day-card" data-city="dali">
-          <div class="day-head"><span class="day-title">Day 4 · 2月2日（周二）海东无所事事发呆日</span><span class="day-lunar">腊月廿六</span></div>
-          <div class="day-body">不设闹钟！早上在阳台喂海鸥、看书；下午可以在双廊古镇找一家临水咖啡馆坐一下午，或去挖色小普陀、鹿卧山随便走走，彻底把节奏慢下来。</div>
-          <div class="day-stay">🏨 住：大理海东（连住第 2 晚）</div>
+          <div class="day-head"><span class="day-title">Day 4 · 2月2日（周二）洱海无所事事发呆日</span><span class="day-lunar">腊月廿六</span></div>
+          <div class="day-body">不设闹钟！早上在阳台看湖喂海鸥、看书；下午在双廊临水咖啡馆发呆，或沿环海东路去挖色小普陀、鹿卧山随便走走吹风。</div>
+          <div class="day-stay">🏨 住：大理海东（第 2 晚）</div>
         </div>
 
         <div class="day-card" data-city="dali">
           <div class="day-head"><span class="day-title">Day 5 · 2月3日（周三）洱海最后一日慢享</span><span class="day-lunar">腊月廿七</span></div>
-          <div class="day-body">看心情决定：要么继续赖在湖景房晒太阳；要么包车/拼车去趟「沙溪古镇」当天往返逛逛茶马古道。晚上收拾好行李，准备次日前往腾冲。</div>
-          <div class="day-stay">🏨 住：大理海东（连住第 3 晚）</div>
+          <div class="day-body">看心情决定：继续赖在海景房放空，或打车去古城/喜洲逛冬日麦田、吃「呛呛食堂」和破酥粑粑。晚上收拾行李，准备次日全高铁南下过年。</div>
+          <div class="day-stay">🏨 住：大理海东（第 3 晚）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="dali tengchong">
-          <div class="day-head"><span class="day-title">Day 6 · 2月4日（周四）大理 → 腾冲和顺古镇</span><span class="day-lunar">腊月廿八 · 提前安顿</span></div>
-          <div class="day-body">上午大理站坐动车到保山（1.5h）→ 出站坐商务车直达腾冲和顺古镇（2h）。提前联系客栈派电瓶车到路口接行李。傍晚逛古镇、喝杯云南小粒手冲，和客栈老板、同期住客先混个脸熟！</div>
-          <div class="day-stay">🏨 住：腾冲和顺古镇（主理人热闹氛围院落民宿）</div>
+        <div class="day-card cny-day" data-city="dali jianshui">
+          <div class="day-head"><span class="day-title">Day 6 · 2月4日（周四）全高铁直达建水古城 · 提前安顿</span><span class="day-lunar">腊月廿八</span></div>
+          <div class="day-body">上午大理站坐动车到昆明南（2h）→ 站内换乘动车直达建水站（1.5h），全程准点零堵车！下午入住古城核心区高分庭院，傍晚登<strong>朝阳楼</strong>看古城晚霞，晚上去吃现烤<strong>建水小豆腐</strong>和草芽米线，顺便跟民宿老板聊熟除夕安排。</div>
+          <div class="day-stay" style="color:var(--cny);">🏨 住：建水古城（望舒民宿 / 宿丘·Sukiu）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="tengchong">
-          <div class="day-head"><span class="day-title">Day 7 · 2月5日（周五）🏮 除夕夜 · 客栈热闹年夜饭！</span><span class="day-lunar">农历除夕 · 重头戏</span></div>
-          <div class="day-body">上午逛和顺小菜街感受原住民采买年货的烟火气、去百年和顺图书馆坐坐；下午回客栈和老板、五湖四海的独行客一起贴春联、包饺子、围炉喝茶；<strong>晚上大家围坐院子吃腾冲土锅子年夜饭、喝梅子酒、看烟花跨年！</strong></div>
-          <div class="day-stay">🏨 住：腾冲和顺古镇（连住第 2 晚）</div>
+        <div class="day-card cny-day" data-city="jianshui">
+          <div class="day-head"><span class="day-title">Day 7 · 2月5日（周五）🏮 除夕 · 千年古城烟火年味！</span><span class="day-lunar">农历除夕 · 重头戏</span></div>
+          <div class="day-body">上午去<strong>大板井</strong>看当地人挑水做豆腐、逛「滇南大观园」<strong>朱家花园</strong>和建水文庙，感受原住民挂红灯笼办年货的活态烟火气；下午坐<strong>百年米轨小火车</strong>穿过乡间田野打卡<strong>十七孔桥（双龙桥）</strong>绝美日落！晚上回民宿围炉烤豆腐/吃地道<strong>紫陶汽锅鸡年夜饭</strong>、逛红灯笼古巷跨年。</div>
+          <div class="day-stay" style="color:var(--cny);">🏨 住：建水古城（第 2 晚）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="tengchong">
-          <div class="day-head"><span class="day-title">Day 8 · 2月6日（周六）大年初一 · 古镇年俗漫游</span><span class="day-lunar">正月初一 · 新年快乐</span></div>
-          <div class="day-body">睡到自然醒，早上吃碗热乎的「寸氏稀豆粉」配油条。慢悠悠逛宗祠广场看古镇过年舞龙舞狮和民俗活动，去陷河湿地晒太阳，和昨天刚认识的客栈搭子约顿「大救驾」或喝茶聊天。</div>
-          <div class="day-stay">🏨 住：腾冲和顺古镇（连住第 3 晚）</div>
+        <div class="day-card cny-day" data-city="jianshui">
+          <div class="day-head"><span class="day-title">Day 8 · 2月6日（周六）大年初一 · 古城年俗 & 紫陶慢逛</span><span class="day-lunar">正月初一 · 新年快乐</span></div>
+          <div class="day-body">睡到自然醒，古城街头看舞龙舞狮、铓鼓舞/烟盒舞游演；下午去<strong>蚁工坊</strong>拍魔幻色彩建筑或去<strong>紫陶街</strong>逛集市、体验拉胚（宿丘含体验券），在茶馆听一段建水小调喝普洱。</div>
+          <div class="day-stay" style="color:var(--cny);">🏨 住：建水古城（第 3 晚）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="tengchong">
-          <div class="day-head"><span class="day-title">Day 9 · 2月7日（周日）转场玛御谷 · 住进天然私汤</span><span class="day-lunar">正月初二</span></div>
-          <div class="day-body">退房打车约 20 分钟到「玛御谷温泉小镇」。趁初二到初五景区人最多时躲进山谷，下午先去小镇田园散步，晚上在房间阳台放满天然温泉水，边泡私汤边看星星。</div>
-          <div class="day-stay">🏨 住：腾冲玛御谷温泉小镇（真温泉入户私汤房）</div>
+        <div class="day-card fuxian-day" data-city="jianshui fuxian">
+          <div class="day-head"><span class="day-title">Day 9 · 2月7日（周日）♨️ 顺路弥勒泡半山温泉 → 入住抚仙湖</span><span class="day-lunar">正月初二</span></div>
+          <div class="day-body">上午建水站坐动车 <strong>1 小时到弥勒站</strong>（寄存行李），打车 15 分钟直奔<strong>湖泉半山温泉</strong>，在森林露天泡池舒舒服服泡 2–3 小时天然温泉（精力足顺带打卡东风韵红砖万花筒）！傍晚拼车 1.2h（或动车到昆明南转打车）入住<strong>抚仙湖一线湖景房 #2</strong>。</div>
+          <div class="day-stay" style="color:#0284c7;">🏨 住：抚仙湖（太阳山相濡·尘下 / 小湾村安吉拉的家）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="tengchong">
-          <div class="day-head"><span class="day-title">Day 10 · 2月8日（周一）火山热海 + 私汤回血</span><span class="day-lunar">正月初三</span></div>
-          <div class="day-body">上午早点出发避开团队游，去「热海景区」看大滚锅、用草绳买串温泉煮鸡蛋；下午视体力顺路看「滇西抗战纪念馆 & 国殇墓园」（非常震撼，值得去）。晚上继续回房泡私汤。</div>
-          <div class="day-stay">🏨 住：腾冲玛御谷温泉小镇（连住第 2 晚）</div>
+        <div class="day-card fuxian-day" data-city="fuxian">
+          <div class="day-head"><span class="day-title">Day 10 · 2月8日（周一）抚仙湖玻璃海纯躺平</span><span class="day-lunar">正月初三</span></div>
+          <div class="day-body">睡到自然醒，拉开窗帘独享 65㎡ 阳台的深蓝“玻璃海”！白天去小湾村湖边栈道散步、太阳山喝咖啡发呆，中午吃一顿抚仙湖招牌<strong>铜锅鱼 + 铜锅洋芋饭</strong>（选小份/单人锅），傍晚在阳台看落日把湖面染成金色。</div>
+          <div class="day-stay" style="color:#0284c7;">🏨 住：抚仙湖（第 2 晚）</div>
         </div>
 
-        <div class="day-card cny-day" data-city="tengchong">
-          <div class="day-head"><span class="day-title">Day 11 · 2月9日（周二）北海湿地 / 山谷纯躺平</span><span class="day-lunar">正月初四</span></div>
-          <div class="day-body">懒得动就在玛御谷喝茶泡汤发呆一整天；想出门可以打车去「北海湿地」坐划草排、看冬日候鸟和浮毯草甸。</div>
-          <div class="day-stay">🏨 住：腾冲玛御谷温泉小镇（连住第 3 晚）</div>
+        <div class="day-card fuxian-day" data-city="fuxian">
+          <div class="day-head"><span class="day-title">Day 11 · 2月9日（周二）红沙滩 / 禄充环湖慢游</span><span class="day-lunar">正月初四</span></div>
+          <div class="day-body">租辆小电驴或打车慢逛红山咀红沙滩、樱花谷或明星鱼洞，冬日芦苇荡配蓝湖极出片；或者干脆什么都不干，继续在阳台晒太阳看书充电。</div>
+          <div class="day-stay" style="color:#0284c7;">🏨 住：抚仙湖（第 3 晚）</div>
         </div>
 
-        <div class="day-card mangshi-day" data-city="tengchong mangshi">
-          <div class="day-head"><span class="day-title">Day 12 · 2月10日（周三）腾冲 → 芒市 · 脱羽绒服换短袖</span><span class="day-lunar">正月初五</span></div>
-          <div class="day-body">睡醒退房，中午坐直达商务车 1.5 小时到芒市（气温瞬间升到 25℃）。入住后直接租辆小电驴（约 ¥30/天），傍晚去「勐焕大金塔 & 银塔」看绝美日落和亮灯夜景，晚上逛傣族古镇吃烧烤。</div>
-          <div class="day-stay">🏨 住：芒市（傣族古镇 / 新玩厂片区）</div>
-        </div>
-
-        <div class="day-card mangshi-day" data-city="mangshi">
-          <div class="day-head"><span class="day-title">Day 13 · 2月11日（周四）芒市干饭狂欢日</span><span class="day-lunar">正月初六</span></div>
-          <div class="day-body">骑小电驴穿梭棕榈树大街：上午去「宏利综合市场」逛东南亚水果摊、吃牛肉饵丝；中午去「可哆咪小吃」点 30 元一人份手抓饭；下午打卡树包塔、勐巴娜西珍奇园；晚上去「新玩厂夜市」喝牛油果汁、吃泡鲁达和甩粑粑。</div>
-          <div class="day-stay">🏨 住：芒市（连住第 2 晚）</div>
+        <div class="day-card mangshi-day" data-city="fuxian mangshi">
+          <div class="day-head"><span class="day-title">Day 12 · 2月10日（周三）抚仙湖 → 昆明飞芒市 · 换短袖！</span><span class="day-lunar">正月初五</span></div>
+          <div class="day-body">睡醒退房，11:30 打车 1 小时直达昆明长水机场，搭乘<strong>东航 MU 5971（14:55–15:55，仅 1h）</strong>落地芒市（气温瞬间升到 25℃）！入住后租小电驴，傍晚去<strong>勐焕大金塔 & 银塔</strong>看日落和亮灯夜景。</div>
+          <div class="day-stay" style="color:var(--mango);">🏨 住：芒市（傣族古镇在芒民宿）</div>
         </div>
 
         <div class="day-card mangshi-day" data-city="mangshi">
-          <div class="day-head"><span class="day-title">Day 14 · 2月12日（周五）慢逛咖啡 + 查漏补缺吃一遍</span><span class="day-lunar">正月初七</span></div>
-          <div class="day-body">芒市是中国咖啡核心产区，找家本地小馆喝杯德宏手冲，再去「百思特美食城」把还没试过的柠檬撒撇、烤鸡、热带水果捞一次补齐，买点咖啡豆或缅甸小零食当伴手礼。</div>
-          <div class="day-stay">🏨 住：芒市（连住第 3 晚）</div>
+          <div class="day-head"><span class="day-title">Day 13 · 2月11日（周四）芒市一人食干饭狂欢日</span><span class="day-lunar">正月初六</span></div>
+          <div class="day-body">上午骑小电驴逛「宏利综合市场」吃 10 元牛肉饵丝+热带水果捞；中午去「可哆咪小吃」点 <strong>30 元一人份手抓饭</strong>；下午打卡树包塔、勐巴娜西珍奇园；晚上逛「新玩厂夜市」喝牛油果汁、吃泡鲁达和甩粑粑。</div>
+          <div class="day-stay" style="color:var(--mango);">🏨 住：芒市（第 2 晚）</div>
+        </div>
+
+        <div class="day-card mangshi-day" data-city="mangshi">
+          <div class="day-head"><span class="day-title">Day 14 · 2月12日（周五）德宏手冲咖啡 + 查漏补缺</span><span class="day-lunar">正月初七</span></div>
+          <div class="day-body">睡懒觉喝杯德宏本地手冲咖啡，去「百思特美食城」把柠檬撒撇、烤鸡、缅甸零食一次补齐（如果实在精力旺盛，也可临时拼车 1.5h 去瑞丽看一眼一寨两国当天往返）。</div>
+          <div class="day-stay" style="color:var(--mango);">🏨 住：芒市（第 3 晚）</div>
         </div>
 
         <div class="day-card mangshi-day" data-city="mangshi">
           <div class="day-head"><span class="day-title">Day 15 · 2月13日（周六）悠闲收尾 → 芒市直飞武汉</span><span class="day-lunar">正月初八 · 返程</span></div>
-          <div class="day-body">不用早起赶飞机！睡到自然醒退房寄存行李，中午最后吃一顿傣味、喝杯冰泡鲁达。17:30 出发去芒市机场（离市区仅 15 分钟车程），搭乘 <strong>DR 5095（19:30–21:50）</strong> 直飞回武汉，完美收官！</div>
-          <div class="day-stay">🏠 晚上 21:50 落地武汉天河机场</div>
+          <div class="day-body">睡到自然醒退房寄存行李，中午最后吃顿傣味、喝杯冰泡鲁达。17:30 去芒市机场（离市区仅 15 分钟），搭乘 <strong>DR 5095（19:30–21:50）</strong> 直飞回武汉，完美收官！</div>
+          <div class="day-stay" style="color:var(--mango);">🏠 晚上 21:50 落地武汉天河机场</div>
         </div>
       </div>
     </section>
 
-    <!-- 四、各站民宿精选 + 腾冲除夕热闹过年专题 -->
+    <!-- 四、各站住宿与携程实时房价快照 -->
     <section id="stays">
-      <h2 class="sec-title cny"><span class="dot"></span>住宿精选 & 腾冲“老板主持热闹过年”挑房攻略</h2>
+      <h2 class="sec-title cny"><span class="dot"></span>五站精选住宿 & 携程 2027 实时房价快照</h2>
 
       <div class="cny-box">
-        <h3>🏮 重点定制：如何在腾冲和顺选到“老板主持、大家一起热闹过除夕”的民宿？</h3>
+        <h3>🏮 建水古城（2/4–2/7）烟火气除夕选房 & 私信确认</h3>
         <p style="font-size:14px;color:#4a2520;">
-          和顺古镇很多<strong>主理人亲自驻店、带大茶室/公共院子</strong>的小而美客栈，往年除夕会组织住客包饺子、吃土锅子、围炉烤火喝果酒。
-          <strong>⚠️ 重要提醒：</strong>老板组局属于主理人自愿行为，<strong>不是标准契约产品</strong>（存在换老板/转托管/旺季不组局的可能），务必先拿到<strong>微信文字确认“2027 除夕组织年夜饭” + 免费取消截止日</strong>再付定金！
+          实评排雷：建水纯老木宅普遍隔音差、一楼易潮，且「竹叶轩」已售罄、「千屿观景」仅剩整栋包院。建议优先锁定以下 2 家<strong>隔音好、评分 4.8+、位置在朝阳楼/朱家花园核心圈</strong>的精品院落（均已帮你同步进携程收藏夹 ❤️）。
+          <strong>⚠️ 提醒：</strong>民宿除夕围炉烤豆腐/年夜饭属于主理人自愿行为，务必先私信拿到<strong>微信文字确认 + 免费取消截止日</strong>！
         </p>
-        <div class="grid-2" style="margin-top:12px;">
-          <div style="background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #f0d7d2;">
-            <strong>实评核查后：真正对胃口的只有这 2 家（2/4–2/7）</strong>
-            <ul style="font-size:13.5px;color:#52332e;margin-left:18px;margin-top:6px;">
-              <li><strong>🥇 心玥素影·温泉度假美学民宿（财神殿店，4.9分）</strong>：最契合！实评高频提主理人/管家<strong>晚上主动组织围炉煮茶、烤饵块/豆腐、喝自酿果酒</strong>，社交氛围强，且自带热海硫磺私汤。</li>
-              <li><strong>🥈 阅雨庭院（和顺古镇店，4.9分/近满分）</strong>：最强“家庭人情味”！老板一家亲自打理，口碑高频提<strong>“像在亲戚家过年、老板一家热情投喂自家饭菜”</strong>，适合想要温暖归属感。</li>
-              <li style="color:#8a6d68;"><em>已排雷/不推荐当除夕首选：</em>「半山里」坡陡且只供早餐、旺季易服务跟不上；「乐隐」「初鸟巢」硬件和隔音虽好，但偏安静/家庭度假，不主打热闹组局。</li>
-            </ul>
-            <p class="note">携程实查价（2/4–2/7）：<strong>心玥素影</strong> 私汤花园房 ¥1,574/晚（露台泡池 ¥2,110）；<strong>阅雨庭院</strong> 实木大床 ¥842/晚（悦山全景房 ¥986）。均支持可订！</p>
-          </div>
-          <div style="background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #f0d7d2;">
-            <strong>下单前必发私信确认（直接复制发携程客服）</strong>
-            <div class="copy-box">
-              <span id="cnyPrompt">老板你好！我一个人过年去和顺，打算2月4日住到7日，请问今年除夕夜咱们客栈有组织住客一起吃年夜饭、包饺子或围炉烤火的活动吗？另外确认下古镇路口有电瓶车接送行李，以及房间空调/电热毯供暖情况～</span>
-              <button class="copy-btn" onclick="copyText()">一键复制话术</button>
-            </div>
-          </div>
+        <div class="copy-box">
+          <span id="cnyPrompt">老板你好！我一个人过年去建水古城，打算2月4日住到7日，请问今年除夕夜咱们院子里有组织住客一起围炉烤豆腐、喝茶或吃年夜饭的活动吗？另外确认下房间是2楼以上砖墙隔音吗，以及离打车点远不远、有没有帮忙接行李～</span>
+          <button class="copy-btn" onclick="copyText()">一键复制私信话术</button>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="pill lake">1/30–2/1 · 2晚 · 新增雪山站</div>
-          <h3 style="margin:6px 0 8px;">丽江 · 白沙/束河（推窗看日照金山）</h3>
-          <div class="stay-item">
-            <div class="stay-name">🥇 白沙优选：见山·如初见（4.9分） / 玉雪逸境（4.8分）</div>
-            <div class="stay-desc"><strong>携程实查（1/30–2/1）：</strong>「见山·如初见」<strong>正雪景房仅 ¥313/晚</strong>（基础大床 ¥218），性价比逆天！「玉雪逸境」雪山窗景浴缸 ¥599/晚、180°全景露台 ¥705/晚（含早免费取消）。</div>
-          </div>
-          <div class="stay-item">
-            <div class="stay-name">🥈 束河备选：S.erenely·海棠湾 / 阅山</div>
-            <div class="stay-desc"><strong>好评：</strong>性价比更高、叫外卖和吃喝比白沙方便，顶楼 270° 看雪山。<br><strong>槽点：</strong>部分低楼层易被民房遮挡，需选明标直面雪山房型。</div>
-          </div>
-          <p class="note">⚠️ 实评排雷：下单前必让客服发<strong>窗外实拍无滤镜视频</strong>（防“照骗遮挡”）；必选<strong>全屋地暖+加湿器</strong>；避开纯老木头客栈（隔音差），确认路口推车接行李。</p>
-        </div>
-
-        <div class="card">
-          <div class="pill warm">2/1–2/4 · 3晚 · 全程高光</div>
-          <h3 style="margin:6px 0 8px;">大理 · 海东（一线亲水 vs 半山日落）</h3>
-          <div class="stay-item">
-            <div class="stay-name">🥇 双廊亲水：碧水一方·海上日出（4.6分）</div>
-            <div class="stay-desc"><strong>携程实查（2/1–2/4）：</strong><strong>亲水海景落地窗大床仅 ¥400/晚</strong>（180°海景 ¥399，院景 ¥115）！年前错峰省疯了。老牌「半岛了了族」隔音差已排雷。</div>
-          </div>
-          <div class="stay-item">
-            <div class="stay-name">🥇 文笔村5钻高配：大理·隐里（4.8分） / 云崖·空景（4.8分）</div>
-            <div class="stay-desc"><strong>携程实查（2/1–2/4）：</strong>5钻「大理·隐里」<strong>碧窗海景大床仅 ¥699/晚</strong>（含早免费取消，带海景泡池 ¥898）；「云崖·空景」2L海景大床 ¥841/晚、3L海景 ¥999/晚。安静看苍山日落首选。</div>
-          </div>
-          <p class="note">💡 怎么选：想步行逛吃+脚下就是水选<strong>碧水一方</strong>；浅眠+追求新硬件安静看日落选<strong>隐里/云崖·空景</strong>。</p>
-        </div>
-
-        <div class="card">
-          <div class="pill cny">2/7–2/10 · 3晚</div>
-          <h3 style="margin:6px 0 8px;">腾冲 · 玛御谷（真温泉私汤 · 实评对比）</h3>
-          <div class="stay-item">
-            <div class="stay-name">🥇 遇见沐云山居天然温泉民宿（4.9分 · 4钻）</div>
-            <div class="stay-desc"><strong>携程实查（2/7–2/10）：</strong>私享温泉大床房（自涌泉畅泡+暖气）<strong>¥1,888/晚</strong>（原价 ¥2,905），初二–初五旺季价偏高但品质极稳。</div>
-          </div>
-          <div class="stay-item">
-            <div class="stay-name">🥈 性价比替代：腾冲温泉智选假日（IHG）</div>
-            <div class="stay-desc"><strong>实查对比：</strong>Booking 约 <strong>¥1,164/晚</strong>（官网 ¥1,293），如果觉得私汤民宿近 ¥1,900/晚偏贵，可作为温泉区高性价比平替。</div>
-          </div>
-          <p class="note">⚠️ 实查排雷：「次第温泉民宿」2/7–2/10 <strong>仅售整栋三居/四居别墅（¥9,966+/晚）</strong>不适合独行已剔除；「玛御柒舍」存在分房共享客厅风险。</p>
-        </div>
-
-        <div class="card">
-          <div class="pill mango">2/10–2/13 · 3晚</div>
-          <h3 style="margin:6px 0 8px;">芒市（傣族古镇 / 新玩厂 · 实评对比）</h3>
-          <div class="stay-item">
-            <div class="stay-name">🥇 芒市在芒民宿（傣族古镇店 · 4.9分最稳）</div>
-            <div class="stay-desc"><strong>携程实查（2/10–2/13）：</strong>清境城景露台大床 <strong>¥639/晚</strong>（原价 ¥766），山景庭院双床 ¥724/晚。<strong>各房型均仅剩 1 间！</strong>想住必须立刻锁。</div>
-          </div>
-          <div class="stay-item">
-            <div class="stay-name">❌ 芒市梵屿民宿（傣族古镇店 · 4.8分）</div>
-            <div class="stay-desc"><strong>携程实查（2/10–2/13）：</strong>已显示<strong>售罄 / 暂不接受预订</strong>，不用再盯这家了。</div>
-          </div>
-          <p class="note">⚠️ 排雷：此前备选的「华竺」公开实评太少已剔除；芒市老旧小区改造房多，尽量选近几年开业、带干湿分离的新店。</p>
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px;">
-        <h3 style="font-size:16px;margin-bottom:10px;">📊 2027-01-30 至 02-13 携程房价快照总表（2026-12-25 实查 · 非锁定成交价）</h3>
-        <p class="stay-desc" style="margin-bottom:10px;">
-          以下为 <strong>2026-12-25 携程中文站（已登录态）</strong> 针对 2027 精确日期的查价快照（1间1成人，人民币/晚）。春节房态与价格随临近日期动态波动，下单请以实时价格为准，优先选带「免费取消」房型占坑：
-        </p>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:10px;">📊 2027-01-30 至 02-13 五站携程实时房价快照（12/25 & 12/28 实查 · 非锁定成交价）</h3>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>日期段与城市</th>
-                <th>目标民宿（评分）</th>
-                <th>推荐景观/私汤房型实价</th>
-                <th>余房与实查结论</th>
-              </tr>
+              <tr><th>日期段与城市</th><th>精选民宿（均已收藏进携程 ❤️）</th><th>推荐景观/庭院房型实价</th><th>余房与实评排雷</th></tr>
             </thead>
             <tbody>
               <tr class="highlight">
                 <td><strong>1/30–2/1（2晚）</strong><br>丽江 · 白沙</td>
                 <td><strong>见山·如初见</strong> (4.9分)<br><strong>玉雪逸境</strong> (4.8分)</td>
                 <td>正雪景房 <strong>¥313/晚</strong>（基础 ¥218）<br>雪山浴缸 ¥599｜180°全景露台 <strong>¥705</strong></td>
-                <td>可订！见山正雪景 ¥313 性价比炸裂；玉雪低价大床仅剩1间。</td>
+                <td>玉雪低价大床仅剩 1 间；订前索要窗外实拍视频防遮挡，必选全屋地暖。</td>
               </tr>
               <tr class="highlight">
                 <td><strong>2/1–2/4（3晚）</strong><br>大理 · 海东</td>
-                <td><strong>碧水一方·双廊</strong> (4.6分)<br><strong>大理·隐里·文笔村</strong> (4.8分 5钻)<br><strong>云崖·空景·文笔村</strong> (4.8分 4钻)</td>
-                <td>亲水海景落地窗 <strong>¥400/晚</strong><br>碧窗海景含早 <strong>¥699/晚</strong>（泡池 ¥898）<br>2L海景 ¥841｜3L海景 ¥999</td>
-                <td>全可订！年前错峰大胜利，5钻文笔村海景只要 ¥699！</td>
+                <td><strong>碧水一方·双廊</strong> (4.6分)<br><strong>大理·隐里·文笔村</strong> (4.8分 5钻)</td>
+                <td>亲水海景落地窗 <strong>¥400/晚</strong><br>碧窗海景含早 <strong>¥699/晚</strong>（免费取消）</td>
+                <td>年前错峰骨折价！老牌「半岛了了族」隔音差已排雷。</td>
               </tr>
-              <tr>
-                <td><strong>2/4–2/7（3晚）</strong><br>腾冲 · 和顺除夕</td>
-                <td><strong>心玥素影</strong> (4.9分 4钻)<br><strong>阅雨庭院</strong> (4.9分 2钻)</td>
-                <td>私汤花园房 <strong>¥1,574/晚</strong>（露台泡池 ¥2,110）<br>实木大床 ¥842｜悦山全景 <strong>¥986/晚</strong></td>
-                <td>全可订！想围炉+私汤选心玥素影，想温馨+省 ¥1,800 选阅雨庭院。</td>
+              <tr class="highlight">
+                <td><strong>2/4–2/7（3晚）</strong><br>建水 · 除夕</td>
+                <td><strong>望舒民宿（朝阳楼店）</strong> (4.8分 3钻)<br><strong>宿丘·Sukiu（朱家花园）</strong> (4.8分)</td>
+                <td>2–3F 待月含早 <strong>¥448/晚</strong>（浴缸 ¥518）<br>浮光有窗 ¥569｜2F 谷岩浴缸投影 <strong>¥667</strong></td>
+                <td><strong>望舒</strong>实评夸隔音好且免费取消；<strong>宿丘</strong>含紫陶拉胚体验但均仅剩 1 间。竹叶轩已售罄。</td>
               </tr>
-              <tr>
-                <td><strong>2/7–2/10（3晚）</strong><br>腾冲 · 玛御谷</td>
-                <td><strong>遇见沐云山居</strong> (4.9分 4钻)<br><s>次第温泉</s>（仅售整栋）</td>
-                <td>私享温泉大床（自涌泉畅泡）<strong>¥1,888/晚</strong><br><span style="color:#8a6d68;">次第仅售三居别墅 ¥9,966/晚（已剔除）</span></td>
-                <td>遇见沐云可订但旺季偏贵；追求性价比可平替温泉智选假日（Booking ¥1,164）。</td>
+              <tr class="highlight">
+                <td><strong>2/7–2/10（3晚）</strong><br>抚仙湖</td>
+                <td><strong>相濡·尘下度假酒店</strong> (4.8分 太阳山)<br><strong>安吉拉的家</strong> (4.8分 小湾村)</td>
+                <td>3–6F <strong>65㎡落日正湖景阳台 ¥698/晚</strong><br>3F <strong>地中海湖景晚霞房含早 ¥747/晚</strong></td>
+                <td>均免费取消！<strong>安吉拉的家全店仅剩最后 1 间</strong>；慢雲无电梯已排雷。备选溪云舍露台 ¥550。</td>
               </tr>
               <tr>
                 <td><strong>2/10–2/13（3晚）</strong><br>芒市</td>
-                <td><strong>芒市在芒民宿</strong> (4.9分)<br><s>芒市梵屿民宿</s> (4.8分)</td>
-                <td>城景露台大床 <strong>¥639/晚</strong>（庭院双床 ¥724）<br><span style="color:#b8332a;">梵屿已售罄 / 暂不接受预订</span></td>
-                <td><strong>紧急：</strong>在芒民宿展示房型均<strong>仅剩 1 间</strong>！</td>
+                <td><strong>芒市在芒民宿</strong> (4.9分 傣族古镇)</td>
+                <td>城景露台大床 <strong>¥639/晚</strong>（庭院双床 ¥724）</td>
+                <td><strong>紧急：</strong>梵屿已售罄，在芒各房型<strong>均仅剩 1 间</strong>！</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="note">
-          💡 <strong>2026-12-25 多平台实查快照结论（8 家首选已同步进携程收藏夹 ❤️）</strong>：<br>
-          • <strong>渠道快照</strong>：截至 2026-12-25，这批精品民宿在飞猪暂未放出 2027 春节可售房型，在美团/大众点评暂未搜到，仅携程已全量放房；后续临近春节各平台可能补放库存，正式付款前可顺手再比一眼。<br>
-          • <strong>找老板加微信直订 & 问除夕年夜饭</strong>：直接打开手机携程 App「我的 → 收藏」，点进酒店按「联系酒店」拿工作手机号加微信（心玥素影公开参考电话 <code>13086145020</code>，以携程最新为准）；或在小红书搜精准词 <code>腾冲心玥素影民宿</code> / <code>腾冲阅雨庭院</code> / <code>腾冲遇见沐云山居</code> / <code>大理隐里海景民宿</code> / <code>双廊碧水一方</code> / <code>见山·如初见雪山美墅</code> / <code>芒市在芒民宿</code> 私信官方号。<br>
-          • <strong>直订防坑</strong>：加微信前先在官方客服核实本人身份；转账前白纸黑字确认<strong>2027 除夕是否组年夜饭、免费取消截止日期</strong>及接送机权益。
+          💡 <strong>下单提示</strong>：上述 10 家精选已全部同步进你携程账号「我的收藏」，优先锁带「免费取消」的房型占坑；价格为 2026-12-25/28 实查快照，临近春节可能波动，下单前以实时价为准。
         </p>
       </div>
     </section>
 
     <!-- 五、一人食清单 -->
     <section id="food">
-      <h2 class="sec-title"><span class="dot"></span>一个人不尴尬 · 必吃美食与咖啡清单</h2>
-      <div class="grid-2">
+      <h2 class="sec-title"><span class="dot"></span>一个人不尴尬 · 五站必吃清单</h2>
+      <div class="grid-3">
         <div class="card">
-          <span class="pill lake">丽江 · 白沙</span>
-          <div class="stay-item"><div class="stay-name">7 Sea 咖啡 / 云中·白沙书局 / 礼山冲</div><div class="stay-desc">白沙二楼露台正对玉龙雪山，白天喝云南手冲发呆、晚上 7 Sea 变身清吧，独行极舒适。</div></div>
-          <div class="stay-item"><div class="stay-name">鸡豆凉粉 & 白沙烤饵块 & 纳西烤肉</div><div class="stay-desc">古镇路边摊几块钱一份，脆香解馋；想吃热乎的找提供<strong>单人小火锅</strong>的菌菇土鸡馆。</div></div>
+          <span class="pill snow">丽江 · 白沙</span>
+          <div class="stay-item"><div class="stay-name">7 Sea 咖啡 / 云中·白沙书局</div><div class="stay-desc">二楼露台正对玉龙雪山喝手冲发呆。</div></div>
+          <div class="stay-item"><div class="stay-name">鸡豆凉粉 & 烤饵块 & 单人菌菇锅</div><div class="stay-desc">古镇单份小吃几块钱解馋，菌菇馆点单人小锅。</div></div>
         </div>
 
         <div class="card">
-          <span class="pill lake">大理</span>
-          <div class="stay-item"><div class="stay-name">呛呛食堂（叶榆路）</div><div class="stay-desc">文艺云南菜，对一人食友好：点招牌傣味罗非鱼 + 鸡肉烂饭（约 ¥18），人均 ¥60–80。</div></div>
-          <div class="stay-item"><div class="stay-name">凉鸡米线 / 耙肉饵丝 / 喜洲破酥粑粑</div><div class="stay-desc">老字号十几块搞定午餐，逛海东/喜洲边走边吃烤乳扇。</div></div>
+          <span class="pill lake">大理 · 洱海</span>
+          <div class="stay-item"><div class="stay-name">呛呛食堂（叶榆路）</div><div class="stay-desc">一人食友好：傣味罗非鱼 + 鸡肉烂饭（约 ¥18）。</div></div>
+          <div class="stay-item"><div class="stay-name">凉鸡米线 / 破酥粑粑 / 烤乳扇</div><div class="stay-desc">老字号十几块搞定午餐，骑行逛吃标配。</div></div>
         </div>
 
         <div class="card">
-          <span class="pill cny">腾冲</span>
-          <div class="stay-item"><div class="stay-name">寸氏稀豆粉（和顺/市区）</div><div class="stay-desc">腾冲早餐灵魂，热乎浓稠配油条/饵丝，人均不到 ¥10。</div></div>
-          <div class="stay-item"><div class="stay-name">大救驾 & 除夕客栈拼桌土锅子</div><div class="stay-desc">平时点单份大救驾/小锅饵丝，除夕夜在客栈和大家围炉拼桌吃土锅子最香！</div></div>
+          <span class="pill cny">建水古城（美食天花板）</span>
+          <div class="stay-item"><div class="stay-name">临安烤豆腐 & 紫陶汽锅鸡</div><div class="stay-desc">坐在炭火摊旁数玉米粒吃现烤小豆腐，汽锅鸡选单人小锅（不加一滴水纯蒸汽鲜汤）。</div></div>
+          <div class="stay-item"><div class="stay-name">草芽米线 & 建水烧烤 & 甜白酒</div><div class="stay-desc">脆甜草芽米线当早午饭，晚上去烧烤摊单点烤猪蹄和包浆豆腐。</div></div>
+        </div>
+
+        <div class="card">
+          <span class="pill lake">弥勒 & 抚仙湖</span>
+          <div class="stay-item"><div class="stay-name">弥勒卤鸡米线</div><div class="stay-desc">2/7 泡完温泉必吃一碗本地卤鸡米线，鲜香入味。</div></div>
+          <div class="stay-item"><div class="stay-name">抚仙湖铜锅鱼 + 铜锅洋芋饭</div><div class="stay-desc">小湾村/太阳山周边选提供小份/双人小锅的店，锅巴洋芋饭极香。</div></div>
         </div>
 
         <div class="card">
           <span class="pill mango">芒市（一人食天堂）</span>
-          <div class="stay-item"><div class="stay-name">可哆咪小吃（胞波路）</div><div class="stay-desc"><strong>封神一人份手抓饭（约 ¥30）</strong>，配腌菜膏洋芋，一个人吃遍景颇族风味。</div></div>
-          <div class="stay-item"><div class="stay-name">百思特美食城 / 新玩厂夜市 / 宏利早市</div><div class="stay-desc">单份打卡泡鲁达、柠檬撒撇、缅甸甩粑粑、烤鸡、10元牛肉饵丝和热带水果捞。</div></div>
+          <div class="stay-item"><div class="stay-name">可哆咪小吃（胞波路）</div><div class="stay-desc"><strong>封神 30 元一人份手抓饭</strong> + 腌菜膏洋芋。</div></div>
+          <div class="stay-item"><div class="stay-name">百思特美食城 / 新玩厂夜市 / 宏利早市</div><div class="stay-desc">单份打卡泡鲁达、柠檬撒撇、缅甸甩粑粑、10元牛肉饵丝和热带水果捞。</div></div>
         </div>
       </div>
     </section>
 
     <!-- 六、预算与行前清单 -->
     <section id="budget">
-      <h2 class="sec-title"><span class="dot"></span>15 天总预算测算 & 行动清单</h2>
+      <h2 class="sec-title"><span class="dot"></span>15 天精确总预算 & 行前清单</h2>
       <div class="card" style="margin-bottom:16px;">
         <div class="tabs" id="budgetTabs">
-          <button class="tab-btn active" data-tier="comfort">舒适性价比档</button>
-          <button class="tab-btn" data-tier="luxury">顶级一线亲水+设计私汤档</button>
+          <button class="tab-btn active" data-tier="comfort">高性价比全景观档（强烈推荐）</button>
+          <button class="tab-btn" data-tier="luxury">顶配 5 钻 + 大露台全景档</button>
         </div>
         <div class="budget-total">
           <div>
-            <div style="font-size:13px;color:var(--muted);">15 天 14 晚预估总花费（含武汉往返机票）</div>
-            <div class="budget-num" id="totalBudget">¥15,500 – ¥18,500</div>
+            <div style="font-size:13px;color:var(--muted);">15 天 14 晚精确总预算（含 3 程机票 + 全高铁 + 弥勒温泉）</div>
+            <div class="budget-num" id="totalBudget">¥14,200 – ¥16,800</div>
           </div>
-          <div style="font-size:13px;color:var(--muted);" id="budgetNote">去程飞昆明+动车 / 精选高分口碑湖景与私汤</div>
+          <div style="font-size:13px;color:var(--muted);" id="budgetNote">明细精确加总，已预留约 10% 春节机酒浮动冗余</div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>费用项</th><th>明细说明</th><th style="text-align:right;">预估金额</th></tr></thead>
+            <thead><tr><th>费用项</th><th>明细说明（基于 2026-12 快照）</th><th style="text-align:right;">预估金额</th></tr></thead>
             <tbody id="budgetRows"></tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size:16px;margin-bottom:12px;">✅ 行前待办 & 打包清单（点击勾选，自动保存）</h3>
+        <h3 style="font-size:16px;margin-bottom:12px;">✅ 行前待办 & 打包清单（点击勾选，本地自动保存）</h3>
         <ul class="check-list" id="checklist">
-          <li data-id="c1"><input type="checkbox" /><span><strong>【最优先】</strong>锁 2/13 初八芒市→武汉直飞 <code>DR 5095</code>（当天仅 1 班，核对行李额）</span></li>
-          <li data-id="c2"><input type="checkbox" /><span>锁 1/30 武汉→丽江直飞（白班 ¥1,410 / 红眼 ¥1,157，核对托运行李额）</span></li>
-          <li data-id="c9"><input type="checkbox" /><span>设 1/24 晚 20:00 闹钟：在「丽江旅游集团」小程序提前 7 天抢 <strong>1/31 玉龙雪山大索道票</strong></span></li>
-          <li data-id="c3"><input type="checkbox" /><span>私信和顺「心玥素影」「阅雨庭院」，确认<strong>除夕年夜饭</strong>后锁 2/4–2/7 房间</span></li>
-          <li data-id="c4"><input type="checkbox" /><span>锁 1/30–2/1 白沙雪山房、2/1–2/4 大理海东湖景房 & 2/7–2/10 玛御谷私汤房</span></li>
-          <li data-id="c5"><input type="checkbox" /><span>设 1 月中旬闹钟：提前 15 天在 12306 抢 <strong>2/1 丽江→大理</strong> & <strong>2/4 大理→保山</strong> 动车票</span></li>
-          <li data-id="c6"><input type="checkbox" /><span>打包衣物：轻薄羽绒服（大理早晚）+ 卫衣/外套（腾冲）+ 2件短袖（芒市）</span></li>
-          <li data-id="c7"><input type="checkbox" /><span>必备小物：泳衣（泡温泉用）、墨镜、高倍防晒霜、润唇膏（滇西北极干）</span></li>
-          <li data-id="c8"><input type="checkbox" /><span>微信提前搜好「保交行」小程序，方便订保山→腾冲、腾冲→芒市商务车</span></li>
+          <li data-id="f1"><input type="checkbox" /><span><strong>【最紧急】</strong>锁 2/13 芒市→武汉 <code>DR 5095</code> + <strong>芒市在芒民宿</strong>（仅剩 1 间）</span></li>
+          <li data-id="f2"><input type="checkbox" /><span>锁 <strong>安吉拉的家</strong>（全店最后 1 间）或 <strong>相濡·尘下</strong>（65㎡正湖景免费取消）</span></li>
+          <li data-id="f3"><input type="checkbox" /><span>私信建水<strong>望舒 / 宿丘</strong>确认 2027 除夕安排并锁 2/4–2/7 房间</span></li>
+          <li data-id="f4"><input type="checkbox" /><span>锁 1/30 武汉→丽江（¥1,410）、2/10 昆明→芒市东航（¥662），以及白沙/大理海东房</span></li>
+          <li data-id="f5"><input type="checkbox" /><span>设 1 月中旬闹钟：提前 15 天抢 <strong>2/1 丽江→大理</strong>、<strong>2/4 大理→昆明→建水</strong>、<strong>2/7 建水→弥勒</strong> 动车票</span></li>
+          <li data-id="f6"><input type="checkbox" /><span>设 1/24 晚 20:00 闹钟：在「丽江旅游集团」小程序抢 <strong>1/31 玉龙雪山大索道</strong>（不中走云杉坪 Plan B）</span></li>
+          <li data-id="f7"><input type="checkbox" /><span>打包衣物：羽绒/防风冲锋衣 + 卫衣 + 2件短袖（芒市） + <strong>泳衣（弥勒泡温泉）</strong> + 墨镜防晒润唇膏</span></li>
         </ul>
       </div>
     </section>
@@ -736,7 +614,6 @@
   </main>
 
   <script>
-    // 1. 行程城市筛选
     const dayTabs = document.querySelectorAll('#dayTabs .tab-btn');
     const dayCards = document.querySelectorAll('#dayList .day-card');
     dayTabs.forEach(btn => {
@@ -751,38 +628,36 @@
       });
     });
 
-    // 2. 一键复制和顺除夕私信话术
     function copyText() {
       const text = document.getElementById('cnyPrompt').innerText;
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.querySelector('.copy-btn');
         btn.innerText = '已复制 ✓';
-        setTimeout(() => btn.innerText = '一键复制话术', 2000);
+        setTimeout(() => btn.innerText = '一键复制私信话术', 2000);
       });
     }
 
-    // 3. 预算档位切换（精确加总 + 春节浮动冗余）
     const budgets = {
       comfort: {
-        total: '¥16,350 – ¥19,500',
-        note: '明细精确加总 ¥16,353–¥18,408（已预留约 10% 春节机酒浮动冗余）',
+        total: '¥14,150 – ¥16,800',
+        note: '明细精确加总 ¥14,152–¥15,435（已预留春节机酒浮动冗余，比腾冲版省 ¥3,000+）',
         rows: [
-          ['往返大交通（快照）', '1/30 武汉直飞丽江（¥1,157–1,410）+ 2/13 芒市直飞武汉（¥1,952）', '¥3,110 – ¥3,365'],
-          ['14 晚住宿（快照）', '见山正雪景(¥313×2) + 双廊碧水亲水(¥400×3) + 阅雨全景(¥986×3) + 温泉智选(¥1,164×3) + 在芒露台(¥639×3)', '¥10,193'],
-          ['城际与市内交通', '丽江→大理→保山动车 + 腾冲/芒市商务车 + 白沙观光火车/打车/小电驴', '¥800 – ¥1,000'],
-          ['15 天餐饮', '一人食小吃+白沙咖啡+特色馆子+除夕年夜饭 AA', '¥1,600 – ¥2,000'],
-          ['门票与杂项', '玉龙雪山(进山100+大索道140/云杉坪60+环保车+氧气)+热海/和顺等', '¥650 – ¥850']
+          ['3 程机票（快照）', '1/30 武汉→丽江(¥1,157–1,410) + 2/10 昆明→芒市(¥629–662) + 2/13 芒市→武汉(¥1,952)', '¥3,738 – ¥4,024'],
+          ['14 晚全景观住宿', '见山正雪景(¥313×2) + 双廊碧水亲水(¥400×3) + 建水望舒含早(¥448×3) + 抚仙湖相濡65㎡正湖景(¥698×3) + 芒市在芒(¥639×3)', '¥7,181'],
+          ['省内高铁与打车', '丽江→大理→昆明→建水→弥勒动车(约¥335) + 弥勒/抚仙湖/机场打车 + 电驴', '¥900 – ¥1,100'],
+          ['15 天餐饮', '一人食小吃+建水烤豆腐汽锅鸡+抚仙湖铜锅鱼+芒市干饭', '¥1,600 – ¥2,100'],
+          ['门票与弥勒温泉', '玉龙雪山(约¥280) + 建水小火车/朱家花园(约¥200) + 弥勒湖泉半山温泉(约¥180) + 杂项', '¥733 – ¥1,030']
         ]
       },
       luxury: {
-        total: '¥22,860 – ¥25,500',
-        note: '明细精确加总 ¥22,860–¥23,610（已预留春节私汤/机票动态浮动冗余）',
+        total: '¥17,300 – ¥19,800',
+        note: '明细精确加总 ¥17,320–¥18,220（全5钻/设计师房+大露台正湖景，依然不到 2 万！）',
         rows: [
-          ['往返大交通（快照）', '1/30 武汉直飞丽江白班（¥1,410+行李）+ 2/13 芒市直飞武汉（¥1,952）', '¥3,500'],
-          ['14 晚住宿（快照）', '玉雪180°露台(¥705×2) + 5钻大理隐里海景(¥699×3) + 心玥素影私汤(¥1,574×3) + 遇见沐云私汤(¥1,888×3) + 在芒露台(¥639×3)', '¥15,810'],
-          ['城际与市内交通', '动车一等座 + 专车/舒适打车 + 观光火车/租电驴', '¥1,000 – ¥1,200'],
-          ['15 天餐饮', '精品云南菜+手冲咖啡+年夜饭+伴手礼', '¥1,800 – ¥2,200'],
-          ['门票与杂项', '玉龙雪山+热海+北海湿地+体验/伴手礼', '¥750 – ¥900']
+          ['3 程白班机票', '1/30 武汉→丽江(¥1,410+行李) + 2/10 昆明→芒市东航(¥662) + 2/13 芒市→武汉(¥1,952)', '¥4,150'],
+          ['14 晚顶配景观房', '玉雪180°露台(¥705×2) + 5钻大理隐里海景(¥699×3) + 建水宿丘45㎡浴缸(¥667×3) + 安吉拉的家湖景(¥747×3) + 在芒露台(¥639×3)', '¥9,666'],
+          ['省内高铁与打车', '动车一等座 + 专车/舒适打车 + 观光火车/电驴', '¥1,100 – ¥1,300'],
+          ['15 天餐饮', '精品云南菜+手冲咖啡+除夕大餐+伴手礼', '¥1,650 – ¥2,100'],
+          ['门票与弥勒温泉', '玉龙雪山 + 建水景区/小火车 + 弥勒半山温泉 + 体验项目', '¥754 – ¥1,004']
         ]
       }
     };
@@ -804,8 +679,7 @@
       });
     });
 
-    // 4. Checklist 本地保存
-    const saved = JSON.parse(localStorage.getItem('yunnan2027_checks') || '{}');
+    const saved = JSON.parse(localStorage.getItem('yunnan2027_v2_checks') || '{}');
     document.querySelectorAll('#checklist li').forEach(li => {
       const id = li.dataset.id;
       const cb = li.querySelector('input');
@@ -814,7 +688,7 @@
         if (e.target !== cb) cb.checked = !cb.checked;
         li.classList.toggle('done', cb.checked);
         saved[id] = cb.checked;
-        localStorage.setItem('yunnan2027_checks', JSON.stringify(saved));
+        localStorage.setItem('yunnan2027_v2_checks', JSON.stringify(saved));
       });
     });
   </script>
