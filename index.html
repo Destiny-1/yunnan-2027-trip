@@ -519,18 +519,6 @@
     <section id="stays">
       <h2 class="sec-title cny"><span class="dot"></span>五站精选住宿 & 携程房价快照（12/25–12/30）</h2>
 
-      <div class="cny-box">
-        <h3>🏮 建水除夕首选：望舒民宿（朝阳楼店）实评核实 + 确认话术</h3>
-        <p style="font-size:14px;color:#4a2520;">
-          携程/Trip.com 实评证实：<strong>望舒民宿</strong>（4.8分/838评/3钻）有除夕住客实评点赞<strong>免费围炉烤豆腐晚会</strong>，且自带电梯、车到门口、隔音好、含招牌草芽米线早餐+免费取消。
-          <strong>⚠️ 注意：</strong>民宿除夕活动属主理人自愿行为，下单前务必私信拿<strong>微信文字确认 + 免费取消截止日</strong>！
-        </p>
-        <div class="copy-box">
-          <span id="cnyPrompt">老板你好！我一个人过年去建水，打算2月4日住到8日（4晚），看到好评说院子里过年有围炉烤豆腐晚会，想确认下2027年除夕夜咱们店里还有组织住客一起烤豆腐或过年的活动吗？另外想确认下2–3楼待月大床房的免费取消截止时间和接站安排～</span>
-          <button class="copy-btn" onclick="copyText()">一键复制私信话术</button>
-        </div>
-      </div>
-
       <div class="card">
         <div class="table-wrap">
           <table>
@@ -674,15 +662,6 @@
         });
       });
     });
-
-    function copyText() {
-      const text = document.getElementById('cnyPrompt').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        btn.innerText = '已复制 ✓';
-        setTimeout(() => btn.innerText = '一键复制私信话术', 2000);
-      });
-    }
 
     const budgets = {
       comfort: {
